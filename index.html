@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102b21" />
+    <meta
+      name="description"
+      content="Explore football skills, drills, training plans and weekly challenges for players of every level."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The world of football" />
+    <meta property="og:title" content="The world of football" />
+    <meta
+      property="og:description"
+      content="Explore football skills, drills, training plans and weekly challenges."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="The world of football" />
+    <meta
+      name="twitter:description"
+      content="Explore football skills, drills, training plans and weekly challenges."
+    />
+    <title>The world of football</title>
+    <link rel="icon" href="favicon.svg?v=7" type="image/svg+xml" sizes="any" />
+    <link rel="alternate icon" href="favicon.svg?v=7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --forest: #102b21;
+        --forest-soft: #1d4434;
+        --grass: #c7f36b;
+        --paper: #f5f5ee;
+        --white: #fff;
+        --ink: #17231d;
+        --muted: #647069;
+        --line: #e2e6df;
+        --orange: #f2764b;
+        --display: "Barlow Condensed", Impact, sans-serif;
+        --body: "DM Sans", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+      }
+      button,
+      a {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .wrap {
+        width: min(1180px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+      .topbar {
+        height: 76px;
+        background: var(--forest);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .brand {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        font-weight: 700;
+        font-size: 19px;
+        letter-spacing: 0.2px;
+      }
+      .brand-mark {
+        width: 31px;
+        height: 31px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 0;
+        line-height: 1;
+        background:
+          linear-gradient(15deg, transparent 46%, rgba(255, 255, 255, 0.75) 47% 50%, transparent 51%),
+          repeating-linear-gradient(90deg, #388e3c 0 6px, #2e7d32 6px 12px);
+        box-shadow:
+          0 3px 7px rgba(0, 0, 0, 0.24),
+          inset 0 1px 2px rgba(255, 255, 255, 0.35),
+          inset 0 -2px 4px rgba(0, 0, 0, 0.25);
+      }
+      .brand-mark::before {
+        content: "⚽";
+        font-size: 18px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 34px;
+        color: #d3ded7;
+        font-size: 13px;
+      }
+      .nav-links a:hover {
+        color: var(--grass);
+      }
+      .nav-cta {
+        border: 1px solid #587263;
+        border-radius: 4px;
+        padding: 11px 16px;
+        color: var(--white);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .nav-cta:hover {
+        color: var(--forest);
+        background: var(--grass);
+        border-color: var(--grass);
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 570px;
+        background: var(--forest);
+        color: var(--white);
+        isolation: isolate;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        z-index: -2;
+        inset: 0 0 0 31%;
+        background:
+          linear-gradient(
+            90deg,
+            var(--forest) 0%,
+            rgba(16, 43, 33, 0.88) 17%,
+            rgba(16, 43, 33, 0.2) 65%,
+            rgba(16, 43, 33, 0.12) 100%
+          ),
+          url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1900&q=85")
+            center 48% / cover;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: 520px;
+        height: 520px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+        right: 7%;
+        top: 52px;
+        box-shadow:
+          0 0 0 58px rgba(255, 255, 255, 0.025),
+          0 0 0 116px rgba(255, 255, 255, 0.025);
+      }
+      .hero-content {
+        padding: 90px 0 82px;
+        max-width: 610px;
+        animation: rise 0.65s ease-out both;
+      }
+      .eyebrow {
+        color: var(--grass);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .eyebrow-dark {
+        color: #718c46;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 2px;
+        background: currentColor;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        font: 800 clamp(56px, 7.5vw, 94px)/0.88 var(--display);
+        text-transform: uppercase;
+        letter-spacing: -0.5px;
+        margin: 22px 0 24px;
+      }
+      h1 span {
+        color: var(--grass);
+      }
+      .hero-copy {
+        max-width: 430px;
+        color: #d2ddd5;
+        font-size: 15px;
+        line-height: 1.75;
+        margin-bottom: 30px;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 4px;
+        padding: 14px 19px;
+        font-size: 12px;
+        font-weight: 700;
+        transition:
+          transform 0.18s ease,
+          background 0.18s ease;
+      }
+      .button:hover {
+        transform: translateY(-2px);
+      }
+      .button-primary {
+        background: var(--grass);
+        color: var(--forest);
+      }
+      .button-ghost {
+        color: var(--white);
+        border: 1px solid #8a9b91;
+        background: rgba(16, 43, 33, 0.3);
+      }
+      .hero-note {
+        position: absolute;
+        right: max(24px, calc((100% - 1180px) / 2));
+        bottom: 38px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 11px;
+        color: #f2f5f1;
+      }
+      .note-dot {
+        height: 8px;
+        width: 8px;
+        background: var(--grass);
+        border-radius: 50%;
+        box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.15);
+      }
+      .stats {
+        background: var(--grass);
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        min-height: 92px;
+        align-items: center;
+      }
+      .stat {
+        display: flex;
+        justify-content: center;
+        align-items: baseline;
+        gap: 10px;
+        border-right: 1px solid rgba(16, 43, 33, 0.17);
+      }
+      .stat:last-child {
+        border: 0;
+      }
+      .stat strong {
+        font: 700 31px/0.9 var(--display);
+        color: var(--forest);
+      }
+      .stat span {
+        color: #39513c;
+        font-size: 11px;
+      }
+      section {
+        scroll-margin-top: 24px;
+      }
+      .skills-section {
+        padding: 92px 0 96px;
+      }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 32px;
+      }
+      .section-heading h2 {
+        font: 700 48px/0.95 var(--display);
+        text-transform: uppercase;
+        margin: 12px 0 0;
+      }
+      .section-heading p {
+        max-width: 390px;
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: 13px;
+        margin-bottom: 3px;
+      }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 23px;
+      }
+      .filter {
+        border: 1px solid #d5dcd3;
+        background: transparent;
+        padding: 9px 14px;
+        border-radius: 3px;
+        color: #48554d;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .filter[aria-pressed="true"] {
+        background: var(--forest);
+        border-color: var(--forest);
+        color: white;
+      }
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .legends-section {
+        padding: 82px 0 92px;
+        background: #e9efe8;
+      }
+      .legends-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+        gap: 16px;
+      }
+      .legend-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--white);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .legend-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(16, 43, 33, 0.09);
+      }
+      .legend-photo {
+        height: 210px;
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        background: #dbe5d8;
+      }
+      .legend-photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .legend-card-body {
+        padding: 18px;
+      }
+      .legend-era {
+        margin: 0 0 8px;
+        color: var(--muted);
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .legend-card-body h3 {
+        margin: 0 0 9px;
+        color: var(--forest);
+        font: 700 28px/0.95 var(--display);
+        text-transform: uppercase;
+      }
+      .legend-summary {
+        min-height: 40px;
+        margin: 0 0 15px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.65;
+      }
+      .legend-technique {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+      }
+      .legend-technique span {
+        color: #718c46;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .legend-technique strong {
+        color: var(--forest);
+        font: 700 20px/1.05 var(--display);
+        text-transform: uppercase;
+      }
+      .legend-video-label {
+        margin: 14px 0 7px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .legend-card-body .video-frame {
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .skill-card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        overflow: hidden;
+        min-width: 0;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        animation: rise 0.45s ease both;
+      }
+      .skill-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(16, 43, 33, 0.09);
+      }
+      .card-image {
+        height: 170px;
+        position: relative;
+        background: #dbe5d8 center / cover;
+      }
+      .card-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .card-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(10, 26, 19, 0.46),
+          transparent 60%
+        );
+      }
+      .photo-credit {
+        position: absolute;
+        z-index: 2;
+        right: 9px;
+        bottom: 9px;
+        padding: 4px 6px;
+        border-radius: 2px;
+        background: rgba(10, 26, 19, 0.78);
+        color: white;
+        font-size: 8px;
+      }
+      .video-frame {
+        aspect-ratio: 16 / 9;
+        background: #111;
+      }
+      .video-load-button {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 0;
+        padding: 16px;
+        background: linear-gradient(135deg, #1d4434, #102b21);
+        color: white;
+        cursor: pointer;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .video-load-button:hover {
+        background: #1d4434;
+      }
+      .video-load-button:focus-visible {
+        outline: 3px solid var(--grass);
+        outline-offset: -5px;
+      }
+      .video-play-icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--grass);
+        color: var(--forest);
+        font-size: 14px;
+      }
+      .video-frame iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .card-number {
+        position: absolute;
+        z-index: 1;
+        bottom: 13px;
+        left: 16px;
+        color: var(--white);
+        font: 700 22px var(--display);
+      }
+      .card-tag {
+        position: absolute;
+        z-index: 1;
+        top: 13px;
+        right: 13px;
+        padding: 6px 9px;
+        border-radius: 2px;
+        color: var(--forest);
+        background: var(--grass);
+        text-transform: uppercase;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .card-body {
+        padding: 18px 18px 16px;
+      }
+      .card-body h3 {
+        font: 700 24px/0.95 var(--display);
+        text-transform: uppercase;
+        margin: 0 0 9px;
+      }
+      .card-body p {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.6;
+        min-height: 36px;
+        margin: 0 0 16px;
+      }
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 0 0 14px;
+        padding: 0;
+        list-style: none;
+      }
+      .skill-tags li {
+        border: 1px solid #dfe6dc;
+        border-radius: 2px;
+        padding: 4px 7px;
+        background: #f7f9f5;
+        color: #56635a;
+        font-size: 9px;
+        line-height: 1.2;
+      }
+      .skill-tags button {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        text-align: left;
+      }
+      .skill-tags button::after {
+        content: "▶";
+        color: #718c46;
+        font-size: 8px;
+      }
+      .skill-tags button:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
+      }
+      .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid #edf0eb;
+        padding-top: 12px;
+        color: #667169;
+        font-size: 10px;
+      }
+      .level {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .level::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+      .learn-link {
+        color: var(--forest);
+        font-weight: 700;
+      }
+      .video-open-button {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+      }
+      .learn-link span {
+        color: #789249;
+        margin-left: 4px;
+      }
+      .complete-toggle {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        display: inline-grid;
+        place-items: center;
+        border: 1px solid #c8d1c9;
+        border-radius: 50%;
+        padding: 0;
+        background: transparent;
+        color: #647069;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .complete-toggle[aria-pressed="true"] {
+        border-color: var(--grass);
+        background: var(--grass);
+        color: var(--forest);
+      }
+      .complete-toggle:focus-visible {
+        outline: 2px solid var(--orange);
+        outline-offset: 2px;
+      }
+      .practice {
+        padding: 0 0 96px;
+      }
+      .practice-panel {
+        background: var(--forest);
+        color: white;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        min-height: 300px;
+        overflow: hidden;
+        border-radius: 4px;
+      }
+      .practice-copy {
+        padding: 42px 46px;
+      }
+      .practice-copy .eyebrow {
+        color: var(--grass);
+      }
+      .practice-copy h2 {
+        font: 700 43px/0.95 var(--display);
+        text-transform: uppercase;
+        margin: 16px 0 13px;
+      }
+      .practice-copy p {
+        color: #cad7ce;
+        font-size: 12px;
+        line-height: 1.7;
+        max-width: 380px;
+      }
+      .timer-box {
+        background: var(--forest-soft);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        padding: 32px;
+      }
+      .timer-box::before {
+        content: "";
+        position: absolute;
+        inset: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        max-width: 255px;
+        margin-inline: auto;
+      }
+      .timer-label {
+        z-index: 1;
+        color: #c2d1c7;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+      }
+      .timer {
+        z-index: 1;
+        font: 700 68px/0.95 var(--display);
+        margin: 8px 0 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .timer-controls {
+        display: flex;
+        gap: 8px;
+        z-index: 1;
+      }
+      .timer-controls .button {
+        padding: 10px 15px;
+        font-size: 10px;
+      }
+      .button-reset {
+        color: white;
+        border: 1px solid #668071;
+        background: transparent;
+      }
+      .challenge {
+        padding: 54px 0 70px;
+        border-top: 1px solid var(--line);
+      }
+      .challenge-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 30px;
+      }
+      .challenge h2 {
+        font: 700 36px/0.95 var(--display);
+        text-transform: uppercase;
+        margin: 11px 0 8px;
+      }
+      .challenge p {
+        color: var(--muted);
+        font-size: 12px;
+        margin: 0;
+      }
+      .challenge-action {
+        flex: 0 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .challenge-count {
+        font: 700 20px var(--display);
+        color: var(--forest);
+        min-width: 35px;
+      }
+      .challenge-count small {
+        font: 500 10px var(--body);
+        color: var(--muted);
+      }
+      footer {
+        background: #0c2119;
+        color: #cad5cd;
+        padding: 24px 0;
+        font-size: 10px;
+      }
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+      }
+      .footer-row .brand {
+        color: white;
+        font-size: 14px;
+      }
+      .footer-row .brand-mark {
+        width: 25px;
+        height: 25px;
+      }
+      .footer-row .brand-mark::before {
+        font-size: 14px;
+      }
+      .footer-note {
+        color: #829289;
+      }
+      .footer-credit {
+        margin-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 12px;
+        color: #829289;
+        text-align: center;
+        font-size: 10px;
+      }
+      .empty-state {
+        display: none;
+        padding: 30px;
+        color: var(--muted);
+        border: 1px dashed #cbd4ca;
+        grid-column: 1/-1;
+        text-align: center;
+        font-size: 13px;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: min(100% - 36px, 560px);
+        }
+        .topbar {
+          height: 66px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          min-height: 560px;
+        }
+        .hero::before {
+          inset: 0;
+          background:
+            linear-gradient(
+              90deg,
+              rgba(16, 43, 33, 0.96),
+              rgba(16, 43, 33, 0.55)
+            ),
+            url("https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1100&q=80")
+              56% center / cover;
+        }
+        .hero::after {
+          width: 300px;
+          height: 300px;
+          right: -120px;
+          top: 230px;
+        }
+        .hero-content {
+          padding: 82px 0 100px;
+        }
+        .hero-note {
+          left: 18px;
+          right: auto;
+          bottom: 24px;
+        }
+        .stats-row {
+          min-height: 80px;
+        }
+        .stat {
+          flex-direction: column;
+          align-items: center;
+          gap: 3px;
+        }
+        .stat strong {
+          font-size: 26px;
+        }
+        .stat span {
+          font-size: 9px;
+          text-align: center;
+        }
+        .skills-section {
+          padding: 68px 0;
+        }
+        .section-heading {
+          display: block;
+        }
+        .section-heading h2 {
+          font-size: 42px;
+          margin-bottom: 14px;
+        }
+        .skill-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 11px;
+        }
+        .card-image {
+          height: 135px;
+        }
+        .card-body {
+          padding: 14px 12px 13px;
+        }
+        .card-body h3 {
+          font-size: 21px;
+        }
+        .card-body p {
+          min-height: 52px;
+          font-size: 10px;
+        }
+        .practice {
+          padding-bottom: 68px;
+        }
+        .practice-panel {
+          grid-template-columns: 1fr;
+        }
+        .practice-copy {
+          padding: 32px 26px 22px;
+        }
+        .practice-copy h2 {
+          font-size: 38px;
+        }
+        .timer-box {
+          min-height: 225px;
+        }
+        .challenge-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (max-width: 420px) {
+        .wrap {
+          width: calc(100% - 28px);
+        }
+        .nav-cta {
+          padding: 9px 11px;
+          font-size: 10px;
+        }
+        .brand {
+          font-size: 17px;
+        }
+        .hero {
+          min-height: 525px;
+        }
+        h1 {
+          font-size: 58px;
+        }
+        .hero-copy {
+          font-size: 13px;
+        }
+        .skill-grid {
+          grid-template-columns: 1fr;
+        }
+        .card-image {
+          height: 175px;
+        }
+        .card-body p {
+          min-height: 0;
+        }
+        .footer-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav wrap" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="The world of football home"
+          ><span class="brand-mark" aria-hidden="true">◉</span> THE WORLD OF FOOTBALL</a
+        >
+        <div class="nav-links">
+          <a href="#skills">Skills</a><a href="#legends">Legends</a
+          ><a href="#practice">Practice</a
+          ><a href="#challenge">Weekly challenge</a>
+        </div>
+        <a class="nav-cta" href="#skills"
+          >Find your next drill <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="wrap">
+          <div class="hero-content">
+            <div class="eyebrow">Your game starts here</div>
+            <h1>Play better.<br /><span>Every day.</span></h1>
+            <p class="hero-copy">
+              Good football is built one touch at a time. Find your next skill,
+              get a simple drill, and take it to the pitch, the court, or your
+              own backyard.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#skills"
+                >Explore the skills <span aria-hidden="true">→</span></a
+              >
+              <a class="button button-ghost" href="#practice"
+                ><span aria-hidden="true">▶</span> Start a quick session</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="hero-note">
+          <span class="note-dot"></span> MADE FOR THE PITCH AND THE COURT
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Training overview">
+        <div class="stats-row wrap">
+          <div class="stat">
+            <strong>13</strong><span>core skills to build</span>
+          </div>
+          <div class="stat">
+            <strong>10′</strong><span>is all a session needs</span>
+          </div>
+          <div class="stat">
+            <strong>ANYWHERE</strong><span>indoors or outdoors</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="skills-section" id="skills">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow eyebrow-dark">Build your game</div>
+              <h2>Skills for every surface</h2>
+            </div>
+            <p>
+              From a tight indoor court to a full-size field, strong
+              fundamentals travel with you. Pick a focus and start with one
+              small win.
+            </p>
+          </div>
+          <div
+            class="filters"
+            role="group"
+            aria-label="Filter skills by setting"
+          >
+            <button
+              class="filter"
+              type="button"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              All skills
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="outdoor"
+              aria-pressed="false"
+            >
+              Outdoor
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="indoor"
+              aria-pressed="false"
+            >
+              Indoor
+            </button>
+            <button
+              class="filter"
+              type="button"
+              data-filter="both"
+              aria-pressed="false"
+            >
+              Any surface
+            </button>
+          </div>
+          <div class="skill-grid" id="skill-grid">
+            <article class="skill-card" data-surfaces="both">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=850&q=80"
+                  alt="Footballer receiving a pass"
+                  loading="lazy"
+                /><span class="card-number">01</span
+                ><span class="card-tag">Indoor + outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/ud84rp3Vphs"
+                  title="First touch football drills"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>First touch</h3>
+                <p>
+                  Bring the ball under control and make your next move count.
+                </p>
+                <div class="card-meta">
+                  <span class="level">Beginner friendly</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="both">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=850&q=80"
+                  alt="Football players practicing a pass"
+                  loading="lazy"
+                /><span class="card-number">02</span
+                ><span class="card-tag">Indoor + outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/xvaD2AamMpU"
+                  title="Essential football passing drills"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Passing</h3>
+                <p>
+                  Improve accuracy, weight and timing with a partner or a wall.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="both">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1551958219-acbc608c6377?auto=format&fit=crop&w=850&q=80"
+                  alt="Footballer dribbling with close control"
+                  loading="lazy"
+                /><span class="card-number">03</span
+                ><span class="card-tag">Indoor + outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/Fj3Jsn0Pa7c"
+                  title="Football close-control dribbling drills"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Dribbling</h3>
+                <p>
+                  Keep the ball close, change direction and find space with
+                  confidence.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=850&q=80"
+                  alt="Footballer preparing to shoot"
+                  loading="lazy"
+                /><span class="card-number">04</span
+                ><span class="card-tag">Outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/j6odw6jtmXc"
+                  title="Football shooting technique tutorial"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Shooting</h3>
+                <p>
+                  Build a repeatable strike, aim for a target and follow
+                  through.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="both">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=850&q=80"
+                  alt="Football pitch for defensive practice"
+                  loading="lazy"
+                /><span class="card-number">05</span
+                ><span class="card-tag">Indoor + outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/7i-N9aw6d9Y"
+                  title="How to defend one against one in football"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Defending</h3>
+                <p>
+                  Stay balanced, read the play and win the ball without rushing
+                  in.
+                </p>
+                <div class="card-meta">
+                  <span class="level">Growing your game</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?auto=format&fit=crop&w=850&q=80"
+                  alt="Footballer accelerating during a training drill"
+                  loading="lazy"
+                /><span class="card-number">06</span
+                ><span class="card-tag">Outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/d01bxcf-VhQ"
+                  title="Football speed and agility training drills"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Movement</h3>
+                <p>
+                  Build stamina, agility and smart runs that create space for
+                  your team.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="both">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Children_sharpen_soccer_skills_during_clinic_130321-M-SO590-183.jpg/960px-Children_sharpen_soccer_skills_during_clinic_130321-M-SO590-183.jpg"
+                  alt="Children practicing football skills at a soccer clinic"
+                  loading="lazy"
+                /><span class="card-number">07</span
+                ><span class="card-tag">Indoor + outdoor</span
+                ><a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Children_sharpen_soccer_skills_during_clinic_130321-M-SO590-183.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Photo: Wikimedia Commons, Public Domain</a
+                >
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/5PQgz2SUPdk"
+                  title="Football juggling tutorial for beginners"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Juggling</h3>
+                <p>
+                  Build touch and coordination by keeping the ball up with both
+                  feet.
+                </p>
+                <div class="card-meta">
+                  <span class="level">Beginner friendly</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Goalkeeper_through_the_soccer_goal_net_%28Unsplash%29.jpg/960px-Goalkeeper_through_the_soccer_goal_net_%28Unsplash%29.jpg"
+                  alt="Goalkeeper seen through a football goal net"
+                  loading="lazy"
+                /><span class="card-number">08</span
+                ><span class="card-tag">Outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/KdY7BFZeoCQ"
+                  title="Beginner goalkeeper training drills"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Goalkeeping</h3>
+                <p>
+                  Practice ready hands, safe catches and confident movement
+                  across goal.
+                </p>
+                <div class="card-meta">
+                  <span class="level">Beginner friendly</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Marquette_vs._Milwaukee_men%27s_soccer_2023_07_%28free_kick%29.jpg/960px-Marquette_vs._Milwaukee_men%27s_soccer_2023_07_%28free_kick%29.jpg"
+                  alt="Players prepare for a football free kick"
+                  loading="lazy"
+                /><span class="card-number">09</span
+                ><span class="card-tag">Outdoor</span
+                ><a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Marquette_vs._Milwaukee_men%27s_soccer_2023_07_(free_kick).jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Photo: Michael Barera, CC BY-SA 4.0</a
+                >
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/6mFfS1PE3Vo"
+                  title="Football free kick technique tutorial"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Free kicks</h3>
+                <p>
+                  Learn a clean strike, controlled curve and repeatable run-up.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="both">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/June_2007%2C_soccer_field_in_Mexico_City.jpg/960px-June_2007%2C_soccer_field_in_Mexico_City.jpg"
+                  alt="Football field in Mexico City"
+                  loading="lazy"
+                /><span class="card-number">10</span
+                ><span class="card-tag">Indoor + outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/4nFN9L7yUk8"
+                  title="Off-the-ball movement and positioning in football"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Positioning</h3>
+                <p>
+                  Find useful space, offer passing options and move before the
+                  ball arrives.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span
+                  ><span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/USMC-110423-M-FN000-266.jpg/960px-USMC-110423-M-FN000-266.jpg"
+                  alt="Football players contesting an aerial ball"
+                  loading="lazy"
+                />
+                <span class="card-number">11</span>
+                <span class="card-tag">Outdoor</span>
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/N1SSYAbalN8"
+                  title="Football heading drills"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Heading</h3>
+                <p>
+                  Practice timing, technique and confidence when meeting the
+                  ball in the air.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span>
+                  <span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Srdjan_Simovic_crossing_the_ball_%28photo_by_Djuradj_Vujcic%29.jpg/960px-Srdjan_Simovic_crossing_the_ball_%28photo_by_Djuradj_Vujcic%29.jpg"
+                  alt="Footballer delivering a cross into the penalty area"
+                  loading="lazy"
+                />
+                <span class="card-number">12</span>
+                <span class="card-tag">Outdoor</span>
+                <a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Srdjan_Simovic_crossing_the_ball_(photo_by_Djuradj_Vujcic).jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Photo: Djuradj Vujcic, CC BY 2.0</a
+                >
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/X8iX2UXlmsQ"
+                  title="Football crossing drills for wingers"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Crossing</h3>
+                <p>
+                  Improve your approach, contact and accuracy when sending the
+                  ball into the box.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span>
+                  <span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <article class="skill-card" data-surfaces="outdoor">
+              <div class="card-image">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Bernier_penalty_kick_2013-09-08.jpg/960px-Bernier_penalty_kick_2013-09-08.jpg"
+                  alt="Footballer taking a penalty kick"
+                  loading="lazy"
+                />
+                <span class="card-number">13</span>
+                <span class="card-tag">Outdoor</span>
+                <a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Bernier_penalty_kick_2013-09-08.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Photo: md.faisalzaman, CC BY 2.0</a
+                >
+              </div>
+              <div class="video-frame">
+                <iframe
+                  data-video-src="https://www.youtube-nocookie.com/embed/-6gcqwXb8ws"
+                  title="Penalty kick techniques"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="
+                    accelerometer;
+                    autoplay;
+                    clipboard-write;
+                    encrypted-media;
+                    gyroscope;
+                    picture-in-picture;
+                    web-share;
+                  "
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <div class="card-body">
+                <h3>Penalty kicks</h3>
+                <p>
+                  Choose a target, build a repeatable routine and strike with
+                  confidence.
+                </p>
+                <div class="card-meta">
+                  <span class="level">All levels</span>
+                  <span class="learn-link">Video lesson</span>
+                </div>
+              </div>
+            </article>
+            <div class="empty-state" id="empty-state">
+              No skills match that surface yet. Try another filter.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="legends-section" id="legends">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow eyebrow-dark">Legends of the game</div>
+              <h2>Technique through time</h2>
+            </div>
+            <p>
+              Study the small technical details behind three signature styles,
+              then take one idea into your own practice.
+            </p>
+          </div>
+          <div class="legends-grid">
+            <article class="legend-card">
+              <figure class="legend-photo">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Pel%C3%A9_1960.jpg/500px-Pel%C3%A9_1960.jpg"
+                  alt="Pelé in 1960"
+                  loading="lazy"
+                />
+                <a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Pel%C3%A9_1960.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >AFP/SCANPIX · Public domain</a
+                >
+              </figure>
+              <div class="legend-card-body">
+                <p class="legend-era">Brazil · Forward · 1956-1977</p>
+                <h3>Pelé</h3>
+                <p class="legend-summary">
+                  Set the ball into space with your first touch, then finish
+                  before the defense can recover.
+                </p>
+                <div class="legend-technique">
+                  <span>Signature technique</span>
+                  <strong>First touch &amp; finishing</strong>
+                </div>
+                <p class="legend-video-label">Technique video · Unisport</p>
+                <div class="video-frame">
+                  <iframe
+                    data-video-src="https://www.youtube-nocookie.com/embed/2fbO9AKTPnI"
+                    title="Unisport first-touch tutorial"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </article>
+            <article class="legend-card">
+              <figure class="legend-photo">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Maradona_1986_vs_italy.jpg/500px-Maradona_1986_vs_italy.jpg"
+                  alt="Diego Maradona playing against Italy in 1986"
+                  loading="lazy"
+                />
+                <a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Maradona_1986_vs_italy.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >El Gráfico · Public domain</a
+                >
+              </figure>
+              <div class="legend-card-body">
+                <p class="legend-era">Argentina · Forward · 1976-1997</p>
+                <h3>Diego Maradona</h3>
+                <p class="legend-summary">
+                  Keep touches close, stay balanced and change pace to carry
+                  the ball through tight spaces.
+                </p>
+                <div class="legend-technique">
+                  <span>Signature technique</span>
+                  <strong>Close control</strong>
+                </div>
+                <p class="legend-video-label">Technique video · Unisport</p>
+                <div class="video-frame">
+                  <iframe
+                    data-video-src="https://www.youtube-nocookie.com/embed/Lb7fnryhkiY"
+                    title="Unisport close-control tutorial"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </article>
+            <article class="legend-card">
+              <figure class="legend-photo">
+                <img
+                  src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Johan_Cruijff_%281974%29.jpg/500px-Johan_Cruijff_%281974%29.jpg"
+                  alt="Johan Cruyff in 1974"
+                  loading="lazy"
+                />
+                <a
+                  class="photo-credit"
+                  href="https://commons.wikimedia.org/wiki/File:Johan_Cruijff_(1974).jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Rob Mieremet / Anefo · CC0</a
+                >
+              </figure>
+              <div class="legend-card-body">
+                <p class="legend-era">Netherlands · Forward · 1964-1984</p>
+                <h3>Johan Cruyff</h3>
+                <p class="legend-summary">
+                  Sell the pass, pull the ball behind your standing leg and
+                  turn sharply into the open space.
+                </p>
+                <div class="legend-technique">
+                  <span>Signature technique</span>
+                  <strong>Cruyff turn</strong>
+                </div>
+                <p class="legend-video-label">Technique video · Unisport</p>
+                <div class="video-frame">
+                  <iframe
+                    data-video-src="https://www.youtube-nocookie.com/embed/LRSUw7mgqAY"
+                    title="Unisport Cruyff turn tutorial"
+                    loading="lazy"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="practice" id="practice">
+        <div class="wrap">
+          <div class="practice-panel">
+            <div class="practice-copy">
+              <div class="eyebrow">Small session. Big progress.</div>
+              <h2>Make ten minutes count.</h2>
+              <p>
+                Pick one skill above, grab a ball and give it your full focus. A
+                little practice, repeated often, is how confidence gets built.
+              </p>
+              <a class="button button-primary" href="#skills"
+                >Choose a skill <span aria-hidden="true">→</span></a
+              >
+            </div>
+            <div class="timer-box" role="group" aria-labelledby="timer-label">
+              <span class="timer-label" id="timer-label"
+                >Ready when you are</span
+              >
+              <div class="timer" id="timer" aria-live="polite">10:00</div>
+              <div class="timer-controls">
+                <button
+                  class="button button-primary"
+                  id="timer-toggle"
+                  type="button"
+                >
+                  Start session
+                </button>
+                <button
+                  class="button button-reset"
+                  id="timer-reset"
+                  type="button"
+                  aria-label="Reset timer"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="challenge" id="challenge">
+        <div class="wrap challenge-row">
+          <div>
+            <div class="eyebrow eyebrow-dark">This week's challenge</div>
+            <h2>100 focused touches</h2>
+            <p>
+              Use both feet. Count every clean touch. Then try it again
+              tomorrow.
+            </p>
+          </div>
+          <div class="challenge-action">
+            <span class="challenge-count" id="touch-count"
+              >0 <small>/ 100</small></span
+            ><button
+              class="button button-primary"
+              type="button"
+              id="add-touches"
+            >
+              Log 10 touches <span aria-hidden="true">+</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <a class="brand" href="#home"
+          ><span class="brand-mark" aria-hidden="true">◉</span> THE WORLD OF FOOTBALL</a
+        ><span class="footer-note">The beautiful game belongs to everyone.</span
+        ><span>Train with purpose. Play with joy.</span>
+      </div>
+      <div class="wrap footer-credit">Supervised by Mohamed Ahmed Helmy</div>
+    </footer>
+
+    <script>
+      const filterButtons = document.querySelectorAll(".filter");
+      const skillCards = document.querySelectorAll(".skill-card");
+      const playExerciseVideo = (card) => {
+        const videoFrame = card.querySelector(".video-frame");
+        const loadButton = videoFrame.querySelector(".video-load-button");
+        if (loadButton) loadButton.click();
+        videoFrame.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      document.querySelectorAll(".video-frame iframe").forEach((frame) => {
+        const videoSource =
+          frame.getAttribute("data-video-src") || frame.getAttribute("src");
+        const videoTitle = frame.title || "Training video";
+        const loadButton = document.createElement("button");
+        const playIcon = document.createElement("span");
+        const titleLabel = document.createElement("span");
+        loadButton.className = "video-load-button";
+        loadButton.type = "button";
+        loadButton.setAttribute("aria-label", `Load video: ${videoTitle}`);
+        playIcon.className = "video-play-icon";
+        playIcon.setAttribute("aria-hidden", "true");
+        playIcon.textContent = "▶";
+        titleLabel.textContent = videoTitle;
+        loadButton.append(playIcon, titleLabel);
+        loadButton.addEventListener("click", () => {
+          frame.src = `${videoSource}?autoplay=1`;
+          loadButton.replaceWith(frame);
+        });
+        frame.removeAttribute("src");
+        frame.replaceWith(loadButton);
+      });
+      const skillFocusByCard = {
+        "01": ["First touch", "Ball control", "Body shape"],
+        "02": ["Passing accuracy", "Weight of pass", "Timing"],
+        "03": ["Close control", "Change of direction", "Spatial awareness"],
+        "04": ["Striking", "Shot placement", "Follow-through"],
+        "05": ["Defensive stance", "Timing", "Tackling"],
+        "06": ["Acceleration", "Agility", "Stamina"],
+        "07": ["Coordination", "Touch", "Balance"],
+        "08": ["Positioning", "Handling", "Footwork"],
+        "09": ["Strike technique", "Curve", "Run-up"],
+        "10": ["Scanning", "Finding space", "Off-ball movement"],
+        "11": ["Timing", "Jumping", "Heading accuracy"],
+        "12": ["Crossing accuracy", "Decision-making", "Delivery"],
+        "13": ["Composure", "Placement", "Repeatable routine"],
+      };
+      skillCards.forEach((card) => {
+        const cardId = card.querySelector(".card-number")?.textContent.trim();
+        const exerciseName = card.querySelector("h3").textContent.trim();
+        const lessonLabel = card.querySelector(".learn-link");
+        if (lessonLabel) {
+          const videoButton = document.createElement("button");
+          const playIcon = document.createElement("span");
+          videoButton.className = "learn-link video-open-button";
+          videoButton.type = "button";
+          videoButton.setAttribute(
+            "aria-label",
+            `Play the ${exerciseName} exercise video here`,
+          );
+          videoButton.textContent = "Watch video";
+          playIcon.setAttribute("aria-hidden", "true");
+          playIcon.textContent = "▶";
+          videoButton.append(playIcon);
+          videoButton.addEventListener("click", () =>
+            playExerciseVideo(card),
+          );
+          lessonLabel.replaceWith(videoButton);
+        }
+        const skillList = document.createElement("ul");
+        skillList.className = "skill-tags";
+        skillList.setAttribute("aria-label", "Skills practiced");
+        (skillFocusByCard[cardId] || []).forEach((skill) => {
+          const skillTag = document.createElement("li");
+          const skillButton = document.createElement("button");
+          skillButton.type = "button";
+          skillButton.setAttribute("aria-label", `Play ${skill} demonstration`);
+          skillButton.title = `Play ${skill} demonstration`;
+          skillButton.textContent = skill;
+          skillButton.addEventListener("click", () =>
+            playExerciseVideo(card),
+          );
+          skillTag.append(skillButton);
+          skillList.append(skillTag);
+        });
+        card.querySelector(".card-meta").before(skillList);
+      });
+      const completionStorageKey = "football-skill-completions";
+      let completedSkillIds = new Set();
+      try {
+        const savedSkillIds = JSON.parse(
+          localStorage.getItem(completionStorageKey) || "[]",
+        );
+        if (Array.isArray(savedSkillIds))
+          completedSkillIds = new Set(savedSkillIds);
+      } catch {}
+
+      skillCards.forEach((card, index) => {
+        const cardId =
+          card.querySelector(".card-number")?.textContent.trim() ||
+          `skill-${index + 1}`;
+        const skillName = card.querySelector("h3").textContent.trim();
+        const completionButton = document.createElement("button");
+        completionButton.className = "complete-toggle";
+        completionButton.type = "button";
+        completionButton.textContent = "✓";
+
+        const renderCompletion = () => {
+          const isComplete = completedSkillIds.has(cardId);
+          completionButton.setAttribute("aria-pressed", String(isComplete));
+          completionButton.setAttribute(
+            "aria-label",
+            `Mark ${skillName} ${isComplete ? "incomplete" : "complete"}`,
+          );
+          completionButton.title = isComplete
+            ? `Mark ${skillName} incomplete`
+            : `Mark ${skillName} complete`;
+        };
+
+        completionButton.addEventListener("click", () => {
+          if (completedSkillIds.has(cardId)) {
+            completedSkillIds.delete(cardId);
+          } else {
+            completedSkillIds.add(cardId);
+          }
+          try {
+            localStorage.setItem(
+              completionStorageKey,
+              JSON.stringify([...completedSkillIds]),
+            );
+          } catch {}
+          renderCompletion();
+        });
+
+        card.querySelector(".card-meta").append(completionButton);
+        renderCompletion();
+      });
+      const emptyState = document.querySelector("#empty-state");
+
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const filter = button.dataset.filter;
+          let visibleCount = 0;
+          filterButtons.forEach((item) =>
+            item.setAttribute("aria-pressed", String(item === button)),
+          );
+          skillCards.forEach((card) => {
+            const visible =
+              filter === "all" ||
+              (filter === "both"
+                ? card.dataset.surfaces === "both"
+                : card.dataset.surfaces === "both" ||
+                  card.dataset.surfaces === filter);
+            card.hidden = !visible;
+            if (visible) visibleCount += 1;
+          });
+          emptyState.style.display = visibleCount ? "none" : "block";
+        });
+      });
+
+      const timerDisplay = document.querySelector("#timer");
+      const timerLabel = document.querySelector("#timer-label");
+      const timerToggle = document.querySelector("#timer-toggle");
+      let remainingSeconds = 600;
+      let timerInterval = null;
+
+      function renderTimer() {
+        const minutes = Math.floor(remainingSeconds / 60)
+          .toString()
+          .padStart(2, "0");
+        const seconds = (remainingSeconds % 60).toString().padStart(2, "0");
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+      }
+
+      timerToggle.addEventListener("click", () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerToggle.textContent = "Resume session";
+          timerLabel.textContent = "Session paused";
+          return;
+        }
+        if (remainingSeconds === 0) remainingSeconds = 600;
+        renderTimer();
+        timerToggle.textContent = "Pause session";
+        timerLabel.textContent = "Your session is underway";
+        timerInterval = setInterval(() => {
+          remainingSeconds -= 1;
+          renderTimer();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            timerToggle.textContent = "Start again";
+            timerLabel.textContent = "Session complete. Nice work.";
+          }
+        }, 1000);
+      });
+
+      document.querySelector("#timer-reset").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        remainingSeconds = 600;
+        renderTimer();
+        timerToggle.textContent = "Start session";
+        timerLabel.textContent = "Ready when you are";
+      });
+
+      let touches = 0;
+      document
+        .querySelector("#add-touches")
+        .addEventListener("click", (event) => {
+          touches = Math.min(touches + 10, 100);
+          document.querySelector("#touch-count").innerHTML =
+            `${touches} <small>/ 100</small>`;
+          if (touches === 100)
+            event.currentTarget.innerHTML =
+              'Challenge complete <span aria-hidden="true">✓</span>';
+        });
+    </script>
+  </body>
+</html>
